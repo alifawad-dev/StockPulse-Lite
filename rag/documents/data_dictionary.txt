@@ -1,0 +1,38 @@
+Online Retail II Dataset
+
+The dataset contains historical transactions
+from a UK-based online retail business.
+
+Invoice:
+A transaction identifier. Invoices beginning with C
+indicate cancellations.
+
+StockCode:
+A unique product identifier.
+
+Description:
+The name or description of a product.
+
+Quantity:
+The number of units in a transaction.
+Negative quantities may represent returns
+or stock adjustments.
+
+InvoiceDate:
+The date and time of the transaction.
+
+Price:
+The unit price of a product in British pounds.
+
+Customer ID:
+An identifier used to distinguish customers.
+
+Country:
+The country associated with the customer.
+
+Revenue:
+A calculated field equal to quantity multiplied
+by unit price.
+
+The dataset covers December 2009 to December 2011.
+December 2011 contains incomplete monthly records.

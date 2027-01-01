@@ -1,0 +1,19 @@
+Inventory Management
+
+Inventory management involves tracking products,
+monitoring stock levels and managing replenishment.
+
+Businesses should maintain accurate stock records
+and organize inventory into meaningful categories.
+
+A reorder point determines when additional inventory
+should be purchased.
+
+Monitoring product sales and available inventory
+helps businesses identify potential shortages.
+
+Slow-moving products should be reviewed regularly
+to reduce unnecessary inventory holding costs.
+
+Retail businesses can use historical sales patterns
+to support inventory planning decisions.

@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from backend.analytics import router as analytics_router
 from fastapi.middleware.cors import CORSMiddleware
 from backend.prediction import router as prediction_router
+from backend.rag import router as rag_router
 
 app = FastAPI(
     title="StockPulse Lite API",
@@ -35,4 +36,9 @@ app.include_router(analytics_router, tags=["Analytics"])
 app.include_router(
     prediction_router,
     tags=["Machine Learning"]
+)
+
+app.include_router(
+    rag_router,
+    tags=["AI Assistant"]
 )

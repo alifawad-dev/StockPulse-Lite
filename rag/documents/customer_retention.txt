@@ -1,0 +1,22 @@
+Customer Purchase Behavior
+
+A repeat customer is an identified customer who
+placed more than one order during the observed period.
+
+A one-time customer placed exactly one order
+during the observed period.
+
+Repeat Customer Percentage =
+Repeat Customers divided by Total Identified Customers
+multiplied by 100.
+
+Customer records without identification are excluded
+from customer-specific calculations.
+
+Businesses may experiment with loyalty programs,
+personalized promotions, improved customer service
+and relevant product recommendations.
+
+Repeat purchase percentage describes observed
+purchase behavior and does not directly measure
+long-term customer retention.

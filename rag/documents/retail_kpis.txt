@@ -1,0 +1,26 @@
+Retail Key Performance Indicators
+
+Gross revenue represents the total value of positive
+sales transactions before deducting returns.
+
+Revenue is calculated by multiplying product quantity
+by unit price.
+
+Net product revenue accounts for recorded returns
+and cancellations while excluding administrative entries.
+
+Average Order Value (AOV) measures average customer
+spending per order.
+
+AOV = Total Gross Revenue / Number of Unique Orders.
+
+Total orders are calculated using unique invoice numbers.
+
+Revenue growth measures the percentage change in
+revenue between comparable periods.
+
+Revenue Growth = (New Revenue - Old Revenue)
+divided by Old Revenue multiplied by 100.
+
+A high sales quantity does not necessarily indicate
+high revenue because product prices differ.

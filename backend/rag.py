@@ -1,10 +1,11 @@
 import logging
+from functools import lru_cache
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, ValidationError
 
-from rag.assistant import ask_assistant, llm
+from rag.assistant import ask_assistant, get_llm
 from backend.analytics import df, net_df, product_names
 
 
@@ -74,7 +75,10 @@ class RetailAnalytics(BaseModel):
 
 # Connect Gemini with Analytics Tool
 
-ai_router = llm.bind_tools([RetailAnalytics])
+@lru_cache(maxsize=1)
+def get_ai_router():
+    """Bind the analytics tool on first use and reuse it for later requests."""
+    return get_llm().bind_tools([RetailAnalytics])
 
 
 # Standard API Response
@@ -233,7 +237,7 @@ User question:
 
     try:
 
-        response = ai_router.invoke(prompt)
+        response = get_ai_router().invoke(prompt)
 
     except Exception:
 

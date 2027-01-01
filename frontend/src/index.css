@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  --background: #020817;
+  --card: #071329;
+  --border: #19365b;
+  --cyan: #00e5ff;
+  --blue: #2563ff;
+  --purple: #8b5cf6;
+  --text: #f1f5ff;
+  --muted: #94a9c9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      ellipse at 80% 5%,
+      rgba(37, 99, 255, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 20% 80%,
+      rgba(139, 92, 246, 0.05),
+      transparent 40%
+    ),
+    #020817;
+}
+
+button {
+  cursor: pointer;
+}
+
+input,
+select {
+  color: #e2e8f0;
+  background: #061126;
+  border: 1px solid #284369;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 14px rgba(0, 217, 255, 0.15);
+}
+
+input::placeholder {
+  color: #7185a7;
+}
+
+select option {
+  background: #08152c;
+  color: white;
+}
+
+/* Glass Cards */
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 28, 56, 0.92),
+    rgba(4, 13, 31, 0.95)
+  );
+
+  border: 1px solid #1c3c63;
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: #2866a3;
+  box-shadow: 0 0 25px rgba(0, 153, 255, 0.08);
+}
+
+/* Neon Button */
+
+.neon-button {
+  background: linear-gradient(
+    135deg,
+    #008cff,
+    #244dff
+  );
+
+  border: 1px solid #28c6ff;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+
+  box-shadow:
+    0 0 15px rgba(0, 153, 255, 0.3),
+    inset 0 0 12px rgba(255, 255, 255, 0.08);
+
+  transition: all 0.3s ease;
+}
+
+.neon-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 25px rgba(0, 153, 255, 0.5);
+}
+
+.neon-text {
+  background: linear-gradient(
+    90deg,
+    #00e5ff,
+    #5284ff,
+    #a875ff
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Sidebar */
+
+.sidebar-dark {
+  background: linear-gradient(
+    180deg,
+    #07142b,
+    #030b1c
+  );
+
+  border-right: 1px solid #18355a;
+}
+
+.active-menu {
+  background: linear-gradient(
+    110deg,
+    #0878eb,
+    #083ba0
+  );
+
+  border: 1px solid #299aff;
+
+  box-shadow:
+    0 0 18px rgba(0, 123, 255, 0.25),
+    inset 0 0 12px rgba(0, 217, 255, 0.1);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #25436e;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #008cff;
+}
+
+::selection {
+  background: #2563eb;
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* AI Chat Markdown Styling */
+
+.chat-markdown {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.chat-markdown p {
+  margin-bottom: 10px;
+}
+
+.chat-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-markdown strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.chat-markdown ul {
+  list-style-type: disc;
+  padding-left: 22px;
+  margin: 12px 0;
+}
+
+.chat-markdown ol {
+  list-style-type: decimal;
+  padding-left: 22px;
+  margin: 12px 0;
+}
+
+.chat-markdown li {
+  margin-bottom: 8px;
+}
+
+.chat-markdown li::marker {
+  color: #00eaff;
+}
+
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #00eaff;
+  margin: 15px 0 10px;
+}
+
+.chat-markdown code {
+  background: #071125;
+  color: #67e8f9;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.chat-markdown pre {
+  background: #050e20;
+  border: 1px solid #18365a;
+  padding: 15px;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.chat-markdown a {
+  color: #22d3ee;
+  text-decoration: underline;
+}
+
+.chat-markdown blockquote {
+  border-left: 3px solid #00eaff;
+  padding-left: 15px;
+  color: #94a3b8;
+  margin: 12px 0;
+}

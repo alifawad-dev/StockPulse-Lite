@@ -233,3 +233,13 @@ node_modules/
 rag/vector_store/
 __pycache__/
 *.pyc
+.venv/
+.env
+node_modules/
+dist/
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+rag/vector_store/
+.ipynb_checkpoints/

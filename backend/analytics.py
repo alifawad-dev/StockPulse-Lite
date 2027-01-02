@@ -665,3 +665,109 @@ def filtered_dashboard(
             orient="records"
         )
     }
+# ==========================================
+# 20. COMPLETE PRODUCT CATALOG
+# ==========================================
+
+@lru_cache(maxsize=1)
+def get_product_catalog():
+
+    products = net_df.groupby(
+        "stock_code",
+        observed=True
+    ).agg(
+        net_revenue=("net_revenue", "sum"),
+        quantity=("quantity", "sum")
+    ).reset_index()
+
+    products["description"] = (
+        products["stock_code"]
+        .map(product_names)
+        .fillna("Unknown Product")
+    )
+
+    products["net_revenue"] = (
+        products["net_revenue"].round(2)
+    )
+
+    return products
+
+
+@router.get("/api/products")
+def all_products(
+
+    search: str = Query("", max_length=150),
+
+    page: int = Query(1, ge=1),
+
+    limit: int = Query(20, ge=1, le=100),
+
+    sort_by: str = "net_revenue",
+
+    order: str = "desc"
+
+):
+
+    products = get_product_catalog()
+
+    search = search.strip()
+
+    if search:
+
+        products = products[
+            products["description"].str.contains(
+                search,
+                case=False,
+                na=False,
+                regex=False
+            )
+            |
+            products["stock_code"].str.contains(
+                search,
+                case=False,
+                na=False,
+                regex=False
+            )
+        ]
+
+    allowed_columns = [
+        "stock_code",
+        "description",
+        "net_revenue",
+        "quantity"
+    ]
+
+    if sort_by not in allowed_columns:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid sorting column."
+        )
+
+    if order not in ["asc", "desc"]:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid sorting order."
+        )
+
+    products = products.sort_values(
+        by=sort_by,
+        ascending=(order == "asc"),
+        kind="stable"
+    )
+
+    total = len(products)
+
+    start = (page - 1) * limit
+    end = start + limit
+
+    result = products.iloc[start:end]
+
+    return {
+        "total_products": total,
+        "page": page,
+        "limit": limit,
+        "total_pages": (total + limit - 1) // limit,
+        "products": result.to_dict(orient="records")
+    }

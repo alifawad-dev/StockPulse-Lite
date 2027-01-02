@@ -119,7 +119,7 @@ function Countries() {
           <Globe
             size={28}
             className="text-cyan-400 mb-4
-              drop-shadow-[0_0_8px_#00cfff]"
+              drop-shadow-[0_0_8px_#ffac63]"
           />
 
           <p className="text-sm text-slate-400">
@@ -145,7 +145,7 @@ function Countries() {
           <TrendingUp
             size={28}
             className="text-purple-400 mb-4
-              drop-shadow-[0_0_8px_#8b5cf6]"
+              drop-shadow-[0_0_8px_#79d8cc]"
           />
 
           <p className="text-sm text-slate-400">
@@ -201,7 +201,7 @@ function Countries() {
                 y2="1"
               >
 
-                <stop offset="0%" stopColor="#00eeff" />
+                <stop offset="0%" stopColor="#ffac63" />
 
                 <stop offset="55%" stopColor="#2563eb" />
 
@@ -213,7 +213,7 @@ function Countries() {
 
 
             <CartesianGrid
-              stroke="#183052"
+              stroke="#313b4c"
               strokeDasharray="4 4"
               vertical={false}
             />
@@ -243,11 +243,11 @@ function Countries() {
 
             <Tooltip
               contentStyle={{
-                backgroundColor: "#07162e",
-                border: "1px solid #24518b",
+                backgroundColor: "#171e2b",
+                border: "1px solid #313b4c",
                 borderRadius: "12px",
               }}
-              itemStyle={{ color: "#00eaff" }}
+              itemStyle={{ color: "#ffac63" }}
               labelStyle={{ color: "#ffffff" }}
               cursor={{ fill: "#ffffff08" }}
               formatter={(value) => [

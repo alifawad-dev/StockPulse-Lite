@@ -1,13 +1,6 @@
 import { useEffect, useState } from "react";
-import { motion, animate } from "framer-motion";
-
+import Explorer from "../components/Explorer";
 import {
-  Database,
-  ShoppingCart,
-  Users,
-  Package,
-  Boxes,
-  Wallet,
   RotateCcw,
   TrendingUp,
   ChartColumn,
@@ -26,7 +19,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-import KpiCard from "../components/KpiCard";
 import api from "../services/api";
 
 
@@ -47,138 +39,8 @@ function currency(value) {
 
 }
 
-
-function RevenueCard({ value }) {
-
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-
-    const controls = animate(0, value, {
-      duration: 1.8,
-      ease: "easeOut",
-      onUpdate: setCount,
-    });
-
-    return () => controls.stop();
-
-  }, [value]);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="relative overflow-hidden
-        min-h-[280px] rounded-3xl
-        border border-cyan-500/60
-        bg-gradient-to-br from-[#073669]
-        via-[#06152f] to-[#160b39]
-        shadow-[0_0_30px_#0099ff20]"
-    >
-
-      <div className="relative z-10 p-7">
-
-        <Database
-          size={38}
-          className="text-cyan-400
-            drop-shadow-[0_0_10px_#00eaff]"
-        />
-
-        <p className="mt-5 text-lg font-semibold
-          text-slate-200">
-          Gross Revenue
-        </p>
-
-        <h2 className="mt-2 text-[clamp(1.5rem,2.5vw,2.6rem)]
-          font-extrabold tracking-tight text-white">
-
-          {currency(count)}
-
-        </h2>
-
-      </div>
-
-      <div className="absolute inset-0 pointer-events-none">
-
-        <svg
-          viewBox="0 0 500 300"
-          preserveAspectRatio="none"
-          className="w-full h-full"
-        >
-
-          <defs>
-
-            <linearGradient id="heroWaveGradient">
-
-              <stop offset="0%" stopColor="#00d9ff" />
-              <stop offset="45%" stopColor="#009dff" />
-              <stop offset="75%" stopColor="#6355ff" />
-              <stop offset="100%" stopColor="#d64dff" />
-
-            </linearGradient>
-
-          </defs>
-
-          {Array.from({ length: 55 }, (_, i) => (
-
-            <path
-              key={i}
-              fill="none"
-              stroke="url(#heroWaveGradient)"
-              strokeWidth="0.9"
-              opacity={0.15 + i * 0.012}
-              d={`
-                M -20 ${240 + i}
-                C 150 ${130 + i * 2},
-                250 ${400 - i},
-                360 ${170 + i}
-                S 480 ${20 + i * 2},
-                530 ${20 + i * 3}
-              `}
-            >
-
-              <animate
-                attributeName="d"
-                dur={`${7 + i * 0.04}s`}
-                repeatCount="indefinite"
-                values={`
-                  M -20 ${240 + i}
-                  C 150 ${130 + i * 2},
-                  250 ${400 - i},
-                  360 ${170 + i}
-                  S 480 ${20 + i * 2},
-                  530 ${20 + i * 3};
-
-                  M -20 ${210 + i}
-                  C 150 ${200 + i},
-                  250 ${310 - i},
-                  360 ${150 + i}
-                  S 480 ${80 + i},
-                  530 ${50 + i * 2};
-
-                  M -20 ${240 + i}
-                  C 150 ${130 + i * 2},
-                  250 ${400 - i},
-                  360 ${170 + i}
-                  S 480 ${20 + i * 2},
-                  530 ${20 + i * 3}
-                `}
-              />
-
-            </path>
-
-          ))}
-
-        </svg>
-
-      </div>
-
-    </motion.div>
-  );
-}
-
-
 function Dashboard() {
+  const [query, setQuery] = useState("");
 
   const [data, setData] = useState(null);
   const [options, setOptions] = useState(null);
@@ -262,6 +124,7 @@ function Dashboard() {
 
   function resetFilters() {
 
+    setQuery("");
     setFilters(emptyFilters);
     setAppliedFilters({ ...emptyFilters });
 
@@ -272,18 +135,30 @@ function Dashboard() {
     "w-full rounded-xl px-3 py-3 text-sm";
 
   const tooltipStyle = {
-    backgroundColor: "#07162e",
-    border: "1px solid #24518b",
+    backgroundColor: "#171e2b",
+    border: "1px solid #313b4c",
     borderRadius: "12px",
     color: "#ffffff",
-    boxShadow: "0 0 20px #008cff20",
+    boxShadow: "0 0 20px #ffac6320",
   };
 
 
   return (
     <div className="space-y-6">
 
-      {/* FILTERS */}
+
+      <div className="explorer-head">
+        <div>
+          <h1>Monthly performance</h1>
+          <p>Sort by column or select a row to inspect a month.</p>
+        </div>
+        <input type="search" placeholder="Find month, e.g. Nov" aria-label="Find month"
+          value={query} onChange={e => setQuery(e.target.value)} />
+      </div>
+      <details className="filters">
+        <summary><SlidersHorizontal size={16} /> Filters
+          {Object.values(appliedFilters).some(Boolean) && " • Active"}
+        </summary>
 
       <form
         onSubmit={(event) => {
@@ -293,18 +168,7 @@ function Dashboard() {
         className="glass-card p-5"
       >
 
-        <div className="flex items-center gap-2 mb-4">
 
-          <SlidersHorizontal
-            size={18}
-            className="text-cyan-400"
-          />
-
-          <h2 className="font-semibold text-white">
-            Filters
-          </h2>
-
-        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2
           xl:grid-cols-6 gap-3 items-end">
@@ -399,6 +263,7 @@ function Dashboard() {
         </div>
 
       </form>
+      </details>
 
 
       {/* LOADING */}
@@ -440,60 +305,20 @@ function Dashboard() {
 
         <>
 
-          {/* KPI SECTION */}
-
-          <div className="grid grid-cols-1
-            xl:grid-cols-3 gap-5">
-
-            <RevenueCard value={data.total_revenue} />
-
-            <div className="xl:col-span-2 grid
-              grid-cols-1 sm:grid-cols-2
-              2xl:grid-cols-3 gap-4">
-
-              <KpiCard
-                title="Total Orders"
-                value={data.total_orders}
-                icon={ShoppingCart}
-              />
-
-              <KpiCard
-                title="Identified Customers"
-                value={data.total_customers}
-                icon={Users}
-              />
-
-              <KpiCard
-                title="Average Order Value"
-                value={data.average_order_value}
-                icon={Wallet}
-                money={true}
-              />
-
-              <KpiCard
-                title="Unique Stock Codes"
-                value={data.total_products}
-                icon={Package}
-              />
-
-              <KpiCard
-                title="Gross Units Sold"
-                value={data.total_quantity}
-                icon={Boxes}
-              />
-
-              <KpiCard
-                title="Reporting Months"
-                value={data.monthly_data.length}
-                icon={ChartColumn}
-              />
-
-            </div>
-
-          </div>
-
-
-          {/* CHARTS */}
+          <Explorer data={data} query={query} />
+          <dl className="totals">
+            {[
+              ["Gross revenue", currency(data.total_revenue)],
+              ["Orders", data.total_orders],
+              ["Customers", data.total_customers],
+              ["Average order", currency(data.average_order_value)],
+              ["Stock codes", data.total_products],
+              ["Units sold", data.total_quantity],
+              ["Months", data.monthly_data.length],
+            ].map(([name, value]) => (
+              <div key={name}><dt>{name}</dt><dd>{value.toLocaleString("en-GB")}</dd></div>
+            ))}
+          </dl>
 
           {data.monthly_data.length === 0 ? (
 
@@ -545,19 +370,19 @@ function Dashboard() {
 
                         <stop
                           offset="0%"
-                          stopColor="#008cff"
+                          stopColor="#ffac63"
                           stopOpacity={0.5}
                         />
 
                         <stop
                           offset="65%"
-                          stopColor="#5145ff"
+                          stopColor="#79d8cc"
                           stopOpacity={0.2}
                         />
 
                         <stop
                           offset="100%"
-                          stopColor="#5145ff"
+                          stopColor="#79d8cc"
                           stopOpacity={0}
                         />
 
@@ -566,7 +391,7 @@ function Dashboard() {
                     </defs>
 
                     <CartesianGrid
-                      stroke="#183052"
+                      stroke="#313b4c"
                       strokeDasharray="4 4"
                       vertical={false}
                     />
@@ -603,18 +428,18 @@ function Dashboard() {
                     <Area
                       type="monotone"
                       dataKey="revenue"
-                      stroke="#00cfff"
+                      stroke="#ffac63"
                       strokeWidth={3}
                       fill="url(#revenueGlow)"
                       dot={data.monthly_data.length === 1}
                       activeDot={{
                         r: 6,
-                        fill: "#00eeff",
+                        fill: "#ffac63",
                       }}
                       animationDuration={1500}
                       style={{
                         filter:
-                          "drop-shadow(0 0 5px #008cff80)",
+                          "drop-shadow(0 0 5px #ffac6380)",
                       }}
                     />
 
@@ -661,12 +486,12 @@ function Dashboard() {
 
                         <stop
                           offset="0%"
-                          stopColor="#00f5ff"
+                          stopColor="#79d8cc"
                         />
 
                         <stop
                           offset="100%"
-                          stopColor="#0755b5"
+                          stopColor="#38897e"
                         />
 
                       </linearGradient>
@@ -674,7 +499,7 @@ function Dashboard() {
                     </defs>
 
                     <CartesianGrid
-                      stroke="#183052"
+                      stroke="#313b4c"
                       strokeDasharray="4 4"
                       vertical={false}
                     />
@@ -696,7 +521,7 @@ function Dashboard() {
                     <Tooltip
                       contentStyle={tooltipStyle}
                       labelStyle={{ color: "#ffffff" }}
-                      itemStyle={{ color: "#00e5ff" }}
+                      itemStyle={{ color: "#ffac63" }}
                       cursor={{ fill: "#ffffff08" }}
                     />
 

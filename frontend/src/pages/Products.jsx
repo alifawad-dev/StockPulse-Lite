@@ -261,7 +261,7 @@ function Products() {
           <PoundSterling
             size={28}
             className="text-cyan-400 mb-4
-            drop-shadow-[0_0_8px_#00cfff]"
+            drop-shadow-[0_0_8px_#ffac63]"
           />
 
           <p className="text-sm text-slate-400">
@@ -286,7 +286,7 @@ function Products() {
           <Package
             size={28}
             className="text-purple-400 mb-4
-            drop-shadow-[0_0_8px_#9333ea]"
+            drop-shadow-[0_0_8px_#79d8cc]"
           />
 
           <p className="text-sm text-slate-400">
@@ -347,14 +347,14 @@ function Products() {
 
                 <stop offset="0%" stopColor="#4338ca" />
                 <stop offset="55%" stopColor="#2563eb" />
-                <stop offset="100%" stopColor="#00eaff" />
+                <stop offset="100%" stopColor="#ffac63" />
 
               </linearGradient>
 
             </defs>
 
             <CartesianGrid
-              stroke="#183052"
+              stroke="#313b4c"
               strokeDasharray="4 4"
               horizontal={false}
             />
@@ -380,12 +380,12 @@ function Products() {
 
             <Tooltip
               contentStyle={{
-                backgroundColor: "#07162e",
-                border: "1px solid #24518b",
+                backgroundColor: "#171e2b",
+                border: "1px solid #313b4c",
                 borderRadius: "12px",
               }}
               cursor={{ fill: "#ffffff08" }}
-              itemStyle={{ color: "#00eaff" }}
+              itemStyle={{ color: "#ffac63" }}
               formatter={(value, name, item) => [
                 currency(value),
                 item.payload.description,

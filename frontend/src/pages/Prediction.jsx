@@ -206,7 +206,7 @@ function Prediction() {
       <div className="relative overflow-hidden rounded-3xl
         border border-blue-500/40 p-7
         bg-gradient-to-r from-blue-950
-        via-[#101b41] to-purple-950">
+        via-[#171e2b] to-purple-950">
 
         <div className="absolute -right-10 -top-20
           w-72 h-72 rounded-full bg-purple-500/20
@@ -220,7 +220,7 @@ function Prediction() {
             <BrainCircuit
               size={38}
               className="text-cyan-400
-                drop-shadow-[0_0_10px_#00eaff]"
+                drop-shadow-[0_0_10px_#ffac63]"
             />
 
           </div>
@@ -430,7 +430,7 @@ function Prediction() {
               <BrainCircuit
                 size={80}
                 className="mx-auto text-cyan-400/60
-                  drop-shadow-[0_0_20px_#00cfff60]"
+                  drop-shadow-[0_0_20px_#ffac6360]"
               />
 
               <h2 className="text-xl font-bold mt-6">
@@ -502,13 +502,13 @@ function Prediction() {
 
                         <stop
                           offset="0%"
-                          stopColor="#00eaff"
+                          stopColor="#ffac63"
                           stopOpacity={0.4}
                         />
 
                         <stop
                           offset="100%"
-                          stopColor="#6344ff"
+                          stopColor="#79d8cc"
                           stopOpacity={0}
                         />
 
@@ -518,7 +518,7 @@ function Prediction() {
 
 
                     <CartesianGrid
-                      stroke="#183052"
+                      stroke="#313b4c"
                       vertical={false}
                       strokeDasharray="4 4"
                     />
@@ -541,11 +541,11 @@ function Prediction() {
 
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#07162e",
-                        border: "1px solid #24518b",
+                        backgroundColor: "#171e2b",
+                        border: "1px solid #313b4c",
                         borderRadius: "12px",
                       }}
-                      itemStyle={{ color: "#00eaff" }}
+                      itemStyle={{ color: "#ffac63" }}
                       formatter={(value) => [
                         currency(value),
                         "Revenue",
@@ -556,11 +556,11 @@ function Prediction() {
                     <Area
                       type="linear"
                       dataKey="revenue"
-                      stroke="#00eaff"
+                      stroke="#ffac63"
                       strokeWidth={3}
                       fill="url(#predictionGradient)"
                       dot={{
-                        fill: "#00eaff",
+                        fill: "#ffac63",
                         r: 5,
                       }}
                     />

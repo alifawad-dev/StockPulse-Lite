@@ -210,7 +210,7 @@ function Chatbot() {
             <Bot
               size={28}
               className="text-cyan-400
-                drop-shadow-[0_0_10px_#00eaff]"
+                drop-shadow-[0_0_10px_#ffac63]"
             />
 
           </div>
@@ -274,13 +274,13 @@ function Chatbot() {
                 justify-center w-20 h-20
                 rounded-3xl bg-blue-500/10
                 border border-cyan-500/30
-                shadow-[0_0_40px_#008cff25]"
+                shadow-[0_0_40px_#ffac6325]"
             >
 
               <Sparkles
                 size={40}
                 className="text-cyan-400
-                  drop-shadow-[0_0_12px_#00eaff]"
+                  drop-shadow-[0_0_12px_#ffac63]"
               />
 
             </motion.div>
@@ -414,7 +414,7 @@ function Chatbot() {
 
                       ? "bg-red-500/10 border border-red-500/30 text-red-300"
 
-                      : "bg-[#0b1c38] border border-blue-500/20 text-slate-200 rounded-tl-sm"
+                      : "bg-[#313b4c] border border-blue-500/20 text-slate-200 rounded-tl-sm"
                   }`}
               >
 
@@ -558,7 +558,7 @@ function Chatbot() {
 
 
               <div className="flex items-center gap-2
-                bg-[#0b1c38] rounded-2xl
+                bg-[#313b4c] rounded-2xl
                 px-6 py-5 border border-blue-500/20">
 
                 {[0, 1, 2].map((dot) => (
@@ -602,11 +602,11 @@ function Chatbot() {
         <div className="max-w-4xl mx-auto">
 
           <div className="flex items-center gap-3
-            rounded-2xl bg-[#040e21]
+            rounded-2xl bg-[#171e2b]
             border border-blue-500/40
             px-4 py-3
             focus-within:border-cyan-400/70
-            focus-within:shadow-[0_0_20px_#00cfff15]
+            focus-within:shadow-[0_0_20px_#ffac6315]
             transition">
 
             <textarea

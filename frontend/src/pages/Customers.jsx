@@ -55,12 +55,12 @@ function Customers() {
     {
       name: "Repeat Customers",
       value: data.repeat,
-      fill: "#00ddff",
+      fill: "#ffac63",
     },
     {
       name: "One-Time Customers",
       value: data.one_time,
-      fill: "#8b5cf6",
+      fill: "#79d8cc",
     },
   ];
 
@@ -139,8 +139,8 @@ function Customers() {
 
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#07162e",
-                    border: "1px solid #24518b",
+                    backgroundColor: "#171e2b",
+                    border: "1px solid #313b4c",
                     borderRadius: "12px",
                   }}
                   itemStyle={{ color: "#ffffff" }}
@@ -242,7 +242,7 @@ function Customers() {
                   transition={{ duration: 1.5 }}
                   className="h-full rounded-full
                     bg-gradient-to-r from-blue-600
-                    to-cyan-400 shadow-[0_0_12px_#00cfff60]"
+                    to-cyan-400 shadow-[0_0_12px_#ffac6360]"
                 />
 
               </div>
@@ -274,7 +274,7 @@ function Customers() {
                   transition={{ duration: 1.5 }}
                   className="h-full rounded-full
                     bg-gradient-to-r from-indigo-600
-                    to-purple-400 shadow-[0_0_12px_#9333ea60]"
+                    to-purple-400 shadow-[0_0_12px_#79d8cc60]"
                 />
 
               </div>

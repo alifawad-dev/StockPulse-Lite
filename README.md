@@ -8,7 +8,7 @@
 | Submitted to | Dr. Nadeem Majjed |
 | Institution | PUCIT |
 
-[Open the live dashboard](https://15.252.248.207/) · [Check API health](https://15.252.248.207/api/health)
+[Open the live dashboard](https://stockpulse-pucit.duckdns.org/) · [Check API health](https://stockpulse-pucit.duckdns.org/api/health)
 
 StockPulse Lite helps a retailer explore historical sales, estimate monthly product revenue and ask questions about retail performance. It uses the Online Retail II dataset and reports revenue in British pounds (GBP).
 
